@@ -1,0 +1,15 @@
+pandas
+numpy>=2.0
+matplotlib
+seaborn
+# the saved models and the MLflow store were created with these exact versions:
+# keep them so models/*.joblib, the registered models and mlflow.db load on any machine
+scikit-learn==1.8.0
+mlflow==3.16.1
+skops==0.16.0
+joblib
+jupyter
+scipy
+nbformat
+nbconvert
+ipykernel

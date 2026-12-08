@@ -1,0 +1,40 @@
+name: Retail-Demand-Forecasting
+
+# Run from the project root, e.g.
+#   mlflow run . --env-manager local --experiment-name Retail-Demand-Forecasting
+#   mlflow run . -e evaluate --env-manager local --experiment-name Retail-Demand-Forecasting
+#   mlflow run . -e main -P steps=linear,evaluate --env-manager local --experiment-name Retail-Demand-Forecasting
+python_env: python_env.yaml
+
+entry_points:
+  main:
+    parameters:
+      steps: {type: string, default: all}
+    command: "python run_pipeline.py --steps {steps}"
+
+  data:
+    command: "python src/data_processing.py"
+
+  features:
+    command: "python src/feature_engineering.py"
+
+  preprocess:
+    command: "python src/preprocessing.py"
+
+  linear:
+    command: "python src/linear_model.py"
+
+  polynomial:
+    command: "python src/polynomial_model.py"
+
+  ensemble:
+    command: "python src/ensemble_models.py"
+
+  evaluate:
+    command: "python src/evaluate.py"
+
+  predict:
+    parameters:
+      model_uri: {type: string, default: "models:/RetailDemandForecaster@champion"}
+      input: {type: string, default: "data/processed/features_test.csv"}
+    command: "python src/predict.py --model-uri {model_uri} --input {input}"
